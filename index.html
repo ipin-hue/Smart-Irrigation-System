@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f9fc" />
+  <title>Monitoring Smart Irrigation — Tanaman Tomat</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="browser-bar" aria-label="Tampilan website">
+      <div class="traffic-lights"><i></i><i></i><i></i></div>
+      <div class="address">https://website-anda.vercel.app — Monitoring Smart Irrigation</div>
+    </header>
+
+    <section class="dashboard">
+      <div class="topline">
+        <div>
+          <h1>Monitoring Smart Irrigation — Tanaman Tomat</h1>
+          <p class="subtitle">Pembaruan otomatis tanpa muat ulang halaman (Supabase Realtime)</p>
+        </div>
+        <div class="connection" id="connection"><span class="dot"></span><span id="connectionText">Mode demo — menunggu konfigurasi</span></div>
+      </div>
+
+      <section class="metrics" aria-label="Data sensor">
+        <article class="metric"><span>Kelembapan Tanah</span><strong id="soilMoisture">42</strong><small>%</small></article>
+        <article class="metric"><span>Suhu Tanah (DS18B20)</span><strong id="soilTemp">27,8</strong><small>°C</small></article>
+        <article class="metric"><span>Suhu Udara (DHT22)</span><strong id="airTemp">30,2</strong><small>°C</small></article>
+        <article class="metric"><span>Kelembapan Udara (DHT22)</span><strong id="airHumidity">71</strong><small>%RH</small></article>
+        <article class="metric"><span>Intensitas Cahaya (BH1750)</span><strong id="light">18.450</strong><small>lux</small></article>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel chart-panel">
+          <h2>Grafik tren 24 jam terakhir</h2>
+          <div class="chart-legend"><span><i class="legend-blue"></i>Kelembapan tanah (%)</span><span><i class="legend-orange"></i>Suhu (°C)</span></div>
+          <div class="chart-wrap"><canvas id="trendChart" aria-label="Grafik tren sensor"></canvas></div>
+          <div class="chart-axis"><span>00.00</span><span>12.00</span><span>24.00</span></div>
+        </article>
+
+        <aside class="side-stack">
+          <article class="panel">
+            <h2>Prediksi terakhir (model LSTM)</h2>
+            <div class="prediction-pill" id="predictionPill">Perlu penyiraman — kelas 1</div>
+            <div class="detail-row"><span>Probabilitas</span><b id="probability">0,87</b></div>
+            <div class="detail-row"><span>Waktu prediksi</span><b id="predictionTime">13.05 WITA</b></div>
+          </article>
+
+          <article class="panel pump-panel">
+            <h2>Status pompa</h2>
+            <div class="pump-status-row">
+              <span class="status-pill off" id="pumpStatus">Mati</span>
+              <span class="mode-label" id="pumpMode">Mode otomatis</span>
+            </div>
+            <div class="pump-controls">
+              <button class="pump-button on" id="pumpOn" type="button">ON</button>
+              <button class="pump-button off" id="pumpOff" type="button">OFF</button>
+              <button class="mode-button" id="modeToggle" type="button">Beralih ke manual</button>
+            </div>
+            <p class="control-note" id="controlNote">Kontrol manual hanya aktif setelah backend dikonfigurasi.</p>
+            <div class="detail-row"><span>Sumber keputusan</span><b id="decisionSource">Model LSTM</b></div>
+          </article>
+
+          <article class="panel">
+            <h2>Status sistem</h2>
+            <div class="detail-row"><span>Interval akuisisi</span><b>5 menit</b></div>
+            <div class="detail-row"><span>Keberhasilan pengiriman</span><b id="deliveryRate">—</b></div>
+            <div class="detail-row"><span>Perangkat</span><b id="deviceStatus">Demo</b></div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="panel history-panel">
+        <h2>Riwayat penyiraman</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Waktu</th><th>Kelembapan tanah</th><th>Prediksi (kelas)</th><th>Status pompa</th></tr></thead>
+            <tbody id="historyBody">
+              <tr><td>13.05</td><td>42%</td><td>1 — perlu menyiram</td><td><span class="table-status">Mati (demo)</span></td></tr>
+              <tr><td>13.00</td><td>44%</td><td>0 — tidak perlu</td><td>Mati</td></tr>
+              <tr><td>12.55</td><td>46%</td><td>0 — tidak perlu</td><td>Mati</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="footnote">Nilai pada tampilan demo merupakan contoh ilustratif. Data aktual ditampilkan setelah konfigurasi backend/database.</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
