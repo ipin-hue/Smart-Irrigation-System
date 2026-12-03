@@ -598,3 +598,80 @@ tbody tr:last-child td {
     color: #9aa8ba;
     margin: 8px 0 0;
 }
+
+/* ======================================
+   GRAFIK SENSOR TERPISAH
+====================================== */
+
+.charts-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.chart-panel {
+    min-height: 230px;
+}
+
+.chart-panel h2 {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #34455f;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: #73839b;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chart-legend i {
+    display: inline-block;
+    width: 16px;
+    height: 3px;
+    border-radius: 3px;
+}
+
+.chart-wrap {
+    position: relative;
+    width: 100%;
+    height: 190px;
+}
+
+.chart-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.chart-note {
+    margin-top: 8px;
+    font-size: 10px;
+    color: #9aa8ba;
+    line-height: 1.5;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 768px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-stack {
+        width: 100%;
+    }
+
+    .chart-wrap {
+        height: 180px;
+    }
+}

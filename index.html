@@ -62,8 +62,67 @@
 
     <div class="chart-wrap">
         <canvas
-            id="trendChart"
-            aria-label="Grafik tren lima variabel sensor">
+            <article class="panel chart-panel">
+    <h2>Grafik Kelembapan</h2>
+
+    <div class="chart-legend">
+        <span>
+            <i style="background:#4d70ff"></i>
+            Kelembapan tanah (%)
+        </span>
+        <span>
+            <i style="background:#a855f7"></i>
+            Kelembapan udara (%)
+        </span>
+    </div>
+
+    <div class="chart-wrap">
+        <canvas id="humidityChart"></canvas>
+    </div>
+    <p class="chart-note">
+        Perbandingan perubahan kelembapan tanah dan udara.
+    </p>
+</article>
+
+<article class="panel chart-panel">
+    <h2>Grafik Suhu</h2>
+
+    <div class="chart-legend">
+        <span>
+            <i style="background:#d99a4b"></i>
+            Suhu tanah (°C)
+        </span>
+        <span>
+            <i style="background:#21834b"></i>
+            Suhu udara (°C)
+        </span>
+    </div>
+
+    <div class="chart-wrap">
+        <canvas id="temperatureChart"></canvas>
+    </div>
+    <p class="chart-note">
+        Perbandingan perubahan suhu tanah dan suhu udara.
+    </p>
+</article>
+
+<article class="panel chart-panel">
+    <h2>Grafik Intensitas Cahaya</h2>
+
+    <div class="chart-legend">
+        <span>
+            <i style="background:#e05252"></i>
+            Intensitas cahaya (lux)
+        </span>
+    </div>
+
+    <div class="chart-wrap">
+        <canvas id="lightChart"></canvas>
+    </div>
+    <p class="chart-note">
+        Perubahan intensitas cahaya yang terdeteksi sensor BH1750.
+    </p>
+</article>
         </canvas>
     </div>
 

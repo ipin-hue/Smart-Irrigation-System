@@ -256,161 +256,30 @@
     // GRAFIK LIMA VARIABEL SENSOR
     // =========================================
 
-    function drawChart() {
-        const canvas = $("trendChart");
+    // Mengambil 40 data sensor terakhir untuk grafik
+async function fetchSensorHistory() {
+    const { data, error } = await supabase
+        .from(cfg.SENSOR_TABLE || "sensor_readings")
+        .select(`
+            created_at,
+            soil_moisture,
+            soil_temperature,
+            air_temperature,
+            air_humidity,
+            light_intensity
+        `)
+        .order("created_at", {
+            ascending: false
+        })
+        .limit(40);
 
-        if (!canvas) return;
+    if (error) throw error;
 
-        const rect = canvas.getBoundingClientRect();
+    // Urutkan dari data terlama ke terbaru
+    chartData = (data || []).reverse();
 
-        if (!rect.width || !rect.height) return;
-
-        const dpr = window.devicePixelRatio || 1;
-
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-
-        const ctx = canvas.getContext("2d");
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const w = rect.width;
-        const h = rect.height;
-
-        const left = 34;
-        const right = 10;
-        const top = 12;
-        const bottom = 25;
-
-        const plotW = w - left - right;
-        const plotH = h - top - bottom;
-
-        ctx.clearRect(0, 0, w, h);
-
-        // Garis grid
-        ctx.font = "10px sans-serif";
-        ctx.fillStyle = "#8795a9";
-        ctx.strokeStyle = "#e5ebf3";
-        ctx.lineWidth = 1;
-
-        [0, 25, 50, 75, 100].forEach(value => {
-            const y =
-                top + plotH - (value / 100) * plotH;
-
-            ctx.beginPath();
-            ctx.moveTo(left, y);
-            ctx.lineTo(w - right, y);
-            ctx.stroke();
-
-            ctx.textAlign = "right";
-            ctx.fillText(
-                String(value),
-                left - 7,
-                y + 3
-            );
-        });
-
-        // Kondisi ketika belum ada data
-        if (!chartData.length) {
-            ctx.textAlign = "center";
-            ctx.fillStyle = "#9aa8ba";
-
-            ctx.fillText(
-                "Belum ada data sensor",
-                left + plotW / 2,
-                top + plotH / 2
-            );
-
-            return;
-        }
-
-        // Menggambar kelima garis
-        chartSeries.forEach(series => {
-            const points = chartData.map(row => {
-                const raw = row[series.key];
-
-                if (
-                    raw === null ||
-                    raw === undefined ||
-                    raw === "" ||
-                    !Number.isFinite(Number(raw))
-                ) {
-                    return null;
-                }
-
-                const normalized = (
-                    (Number(raw) - series.min) /
-                    (series.max - series.min)
-                ) * 100;
-
-                return Math.max(
-                    0,
-                    Math.min(100, normalized)
-                );
-            });
-
-            ctx.beginPath();
-            ctx.strokeStyle = series.color;
-            ctx.lineWidth = 2;
-            ctx.lineJoin = "round";
-            ctx.lineCap = "round";
-
-            let started = false;
-
-            points.forEach((value, index) => {
-                if (value === null) {
-                    started = false;
-                    return;
-                }
-
-                const x = left + (
-                    points.length <= 1
-                        ? plotW / 2
-                        : (index / (points.length - 1)) * plotW
-                );
-
-                const y =
-                    top + plotH - (value / 100) * plotH;
-
-                if (!started) {
-                    ctx.moveTo(x, y);
-                    started = true;
-                } else {
-                    ctx.lineTo(x, y);
-                }
-            });
-
-            ctx.stroke();
-        });
-
-        // Label waktu
-        const getTime = row => row.created_at
-            ? new Date(row.created_at).toLocaleTimeString(
-                "id-ID",
-                {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    timeZone: "Asia/Makassar"
-                }
-            )
-            : (row.time || "");
-
-        ctx.fillStyle = "#8795a9";
-
-        ctx.textAlign = "left";
-        ctx.fillText(
-            getTime(chartData[0]),
-            left,
-            h - 5
-        );
-
-        ctx.textAlign = "right";
-        ctx.fillText(
-            getTime(chartData[chartData.length - 1]),
-            w - right,
-            h - 5
-        );
-    }
+    drawAllCharts();
+}
 
     // =========================================
     // AMBIL DATA SENSOR DARI SUPABASE
@@ -429,6 +298,31 @@
             updateSensors(data[0]);
         }
     }
+
+    // Mengambil 40 data sensor terakhir untuk grafik
+async function fetchSensorHistory() {
+    const { data, error } = await supabase
+        .from(cfg.SENSOR_TABLE || "sensor_readings")
+        .select(`
+            created_at,
+            soil_moisture,
+            soil_temperature,
+            air_temperature,
+            air_humidity,
+            light_intensity
+        `)
+        .order("created_at", {
+            ascending: false
+        })
+        .limit(40);
+
+    if (error) throw error;
+
+    // Urutkan dari data terlama ke terbaru
+    chartData = (data || []).reverse();
+
+    drawAllCharts();
+}
 
     // Mengambil 40 data sensor terakhir untuk grafik
     async function fetchSensorHistory() {
@@ -614,102 +508,89 @@
     // =========================================
 
     function startRealtime() {
-        const sensorTable =
-            cfg.SENSOR_TABLE || "sensor_readings";
+    const sensorTable =
+        cfg.SENSOR_TABLE || "sensor_readings";
 
-        const predictionTable =
-            cfg.PREDICTION_TABLE || "irrigation_predictions";
+    const predictionTable =
+        cfg.PREDICTION_TABLE || "irrigation_predictions";
 
-        const pumpTable =
-            cfg.PUMP_TABLE || "pump_status";
+    const pumpTable =
+        cfg.PUMP_TABLE || "pump_status";
 
-        const channel = supabase.channel(
-            "smart-irrigation-live"
-        );
+    const channel = supabase.channel(
+        "smart-irrigation-live"
+    );
 
-        channel
-            .on(
-                "postgres_changes",
-                {
-                    event: "INSERT",
-                    schema: "public",
-                    table: sensorTable
-                },
-                payload => {
-                    const row = payload.new || {};
+    // Data sensor baru
+    channel.on(
+        "postgres_changes",
+        {
+            event: "INSERT",
+            schema: "public",
+            table: sensorTable
+        },
+        payload => {
+            const row = payload.new;
 
-                    updateSensors(row);
+            updateSensors(row);
 
-                    // Hindari data ganda
-                    if (
-                        !chartData.some(
-                            item => item.created_at === row.created_at
-                        )
-                    ) {
-                        chartData.push(row);
+            chartData.push(row);
 
-                        // Simpan maksimal 40 record
-                        chartData = chartData.slice(-40);
+            chartData.sort((a, b) =>
+                new Date(a.created_at) -
+                new Date(b.created_at)
+            );
 
-                        drawChart();
-                    }
-                }
-            )
-            .on(
-                "postgres_changes",
-                {
-                    event: "*",
-                    schema: "public",
-                    table: predictionTable
-                },
-                payload => {
-                    if (payload.new) {
-                        updatePrediction(payload.new);
-                    }
+            chartData = chartData.slice(-40);
 
-                    fetchHistory().catch(err =>
-                        console.error(
-                            "Gagal memperbarui riwayat:",
-                            err
-                        )
-                    );
-                }
-            )
-            .on(
-                "postgres_changes",
-                {
-                    event: "*",
-                    schema: "public",
-                    table: pumpTable
-                },
-                payload => {
-                    const row = payload.new || {};
+            drawAllCharts();
+        }
+    );
 
-                    updatePump(
-                        row.state || row.pump_status,
-                        row.mode
-                    );
-                }
-            )
-            .subscribe(status => {
-                if (status === "SUBSCRIBED") {
-                    setConnection(
-                        true,
-                        "Terhubung · data langsung dari basis data"
-                    );
-                }
+    // Data prediksi baru
+    channel.on(
+        "postgres_changes",
+        {
+            event: "*",
+            schema: "public",
+            table: predictionTable
+        },
+        payload => {
+            const row = payload.new || {};
 
-                if (
-                    status === "CHANNEL_ERROR" ||
-                    status === "TIMED_OUT"
-                ) {
-                    setConnection(
-                        false,
-                        "Realtime terputus · periksa koneksi"
-                    );
-                }
-            });
-    }
+            updatePrediction(row);
+
+            fetchHistory().catch(console.error);
+        }
+    );
+
+    // Status pompa
+    channel.on(
+        "postgres_changes",
+        {
+            event: "*",
+            schema: "public",
+            table: pumpTable
+        },
+        payload => {
+            const row = payload.new || {};
+
+            updatePump(
+                row.state || row.pump_status,
+                row.mode
+            );
+        }
+    );
+
+    channel.subscribe(status => {
+        if (status === "SUBSCRIBED") {
+            setConnection(
+                true,
+                "Terhubung · data langsung dari basis data"
+            );
+        }
+    });
+}
 
     // =========================================
     // MODE DEMO
@@ -722,7 +603,7 @@
 
         chartData = [];
 
-        drawChart();
+        drawAllChart();
 
         $("controlNote").textContent =
             "Mode demo: isi API_BASE_URL dan aktifkan backend untuk mengendalikan pompa fisik.";
@@ -749,7 +630,7 @@
         )
     );
 
-    window.addEventListener("resize", drawChart);
+    window.addEventListener("resize", drawAllChart);
 
     // =========================================
     // INISIALISASI SUPABASE
@@ -772,12 +653,12 @@
                 "Pilih mode manual untuk mengaktifkan tombol ON/OFF.";
 
             Promise.all([
-                fetchLatest(),
-                fetchSensorHistory(),
-                fetchPrediction(),
-                fetchPump(),
-                fetchHistory()
-            ])
+    fetchLatest(),
+    fetchSensorHistory(),
+    fetchPrediction(),
+    fetchPump(),
+    fetchHistory()
+])
                 .then(() => {
                     setConnection(
                         true,
@@ -821,6 +702,6 @@
         $("deviceStatus").textContent = "Demo";
     }
 
-    setTimeout(drawChart, 100);
+    setTimeout(drawAllChart, 100);
 
 })();
