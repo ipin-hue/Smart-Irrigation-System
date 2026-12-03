@@ -4,674 +4,558 @@
 ========================================= */
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 :root {
-    --ink: #24344d;
-    --muted: #71819a;
-    --line: #dce5f0;
-    --blue: #4d70ff;
-    --orange: #d99a4b;
-    --green: #21834b;
-    --bg: #f5f8fc;
+  --ink: #24344d;
+  --muted: #71819a;
+  --line: #dce5f0;
+  --blue: #4d70ff;
+  --purple: #a855f7;
+  --orange: #d99a4b;
+  --green: #21834b;
+  --red: #e05252;
+  --bg: #f5f8fc;
 }
 
 body {
-    margin: 0;
-    padding: 24px;
-    background: #f4f7fb;
-    color: var(--ink);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #f4f7fb;
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
 }
 
-
 /* =========================================
-   2. APP SHELL & BROWSER BAR
+   2. APP SHELL
 ========================================= */
 
 .app-shell {
-    max-width: 1120px;
-    margin: 0 auto;
-    border: 1px solid #d3deeb;
-    border-radius: 13px;
-    background: white;
-    box-shadow: 0 4px 18px #000000;
-    overflow: hidden;
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 1px solid #d3deeb;
+  border-radius: 13px;
+  background: white;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
 }
-
-.browser-bar {
-    height: 42px;
-    background: #f1f4f8;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    padding: 0 13px;
-    gap: 12px;
-}
-
-.traffic-lights {
-    display: flex;
-    gap: 5px;
-}
-
-.traffic-lights i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #ff9d9d;
-}
-
-.traffic-lights i:nth-child(2) {
-    background: #ffd15d;
-}
-
-.traffic-lights i:nth-child(3) {
-    background: #68dca0;
-}
-
-.address {
-    height: 25px;
-    border: 1px solid #dce4ee;
-    border-radius: 7px;
-    background: #fff;
-    color: #7a8aa1;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    padding: 0 12px;
-    flex: 1;
-    overflow: hidden;
-    white-space: nowrap;
-}
-
-
-/* =========================================
-   3. DASHBOARD HEADER
-========================================= */
 
 .dashboard {
-    padding: 17px 18px 14px;
+  padding: 17px 18px 14px;
 }
 
+/* =========================================
+   3. HEADER
+========================================= */
+
 .topline {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 17px;
 }
 
 h1 {
-    font-size: 20px;
-    line-height: 1.25;
-    margin: 0 0 3px;
-    font-weight: 750;
-    letter-spacing: -0.35px;
+  font-size: 20px;
+  line-height: 1.25;
+  margin: 0 0 3px;
+  font-weight: 750;
+  letter-spacing: -0.35px;
 }
 
 .subtitle {
-    margin: 0;
-    color: var(--muted);
-    font-size: 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
 }
-
 
 /* =========================================
    4. CONNECTION STATUS
 ========================================= */
 
 .connection {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 11px;
-    border: 1px solid #9de5b7;
-    background: #f4fff7;
-    color: #237b45;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 650;
-    white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid #9de5b7;
+  background: #f4fff7;
+  color: #237b45;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
 }
 
 .dot {
-    width: 7px;
-    height: 7px;
-    background: #2caf62;
-    border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: #2caf62;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .connection.disconnected {
-    border-color: #f1d5a8;
-    background: #fffaf1;
-    color: #94601b;
+  border-color: #f1d5a8;
+  background: #fffaf1;
+  color: #94601b;
 }
 
 .connection.disconnected .dot {
-    background: #d99a4b;
+  background: var(--orange);
 }
-
 
 /* =========================================
    5. SENSOR METRICS
 ========================================= */
 
 .metrics {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .metric {
-    min-height: 82px;
-    background: #f8fafd;
-    border: 1px solid #dfe7f1;
-    border-radius: 9px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 9px 5px;
+  min-height: 82px;
+  background: #f8fafd;
+  border: 1px solid #dfe7f1;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 5px;
+  min-width: 0;
 }
 
 .metric span {
-    font-size: 10px;
-    color: #73839b;
-    text-align: center;
-    min-height: 16px;
+  font-size: 10px;
+  color: #73839b;
+  text-align: center;
+  min-height: 16px;
 }
 
 .metric strong {
-    font-size: 21px;
-    line-height: 1.2;
-    margin-top: 4px;
-    color: #203b60;
-    font-weight: 750;
+  font-size: 21px;
+  line-height: 1.2;
+  margin-top: 4px;
+  color: #203b60;
+  font-weight: 750;
 }
 
 .metric small {
-    font-size: 10px;
-    color: #9aa8ba;
+  font-size: 10px;
+  color: #9aa8ba;
 }
-
 
 /* =========================================
    6. MAIN DASHBOARD LAYOUT
 ========================================= */
 
 .main-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.95fr) minmax(250px, 1fr);
-    gap: 10px;
-    margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(250px, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: start;
+  min-width: 0;
 }
 
 .panel {
-    border: 1px solid #dce5f0;
-    border-radius: 10px;
-    padding: 12px;
-    background: #fff;
-    min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+  min-width: 0;
 }
 
 .panel h2 {
-    font-size: 13px;
-    margin: 0 0 9px;
-    font-weight: 750;
-    color: #34455f;
+  font-size: 13px;
+  margin: 0 0 9px;
+  font-weight: 750;
+  color: #34455f;
 }
 
-
 /* =========================================
-   7. SENSOR CHART
+   7. CHART LAYOUT
 ========================================= */
 
+.charts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
 .chart-panel {
-    min-height: 260px;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.chart-panel h2 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #34455f;
 }
 
 .chart-legend {
-    display: flex;
-    gap: 16px;
-    font-size: 10px;
-    color: #73839b;
-    margin: 4px 0 0 42px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 16px;
+  margin: 6px 0 10px;
+  font-size: 10px;
+  color: #73839b;
 }
 
 .chart-legend span {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .chart-legend i {
-    display: inline-block;
-    width: 15px;
-    height: 2px;
+  display: inline-block;
+  width: 15px;
+  height: 3px;
+  border-radius: 3px;
+  flex-shrink: 0;
 }
 
 .legend-blue {
-    background: var(--blue);
+  background: var(--blue);
+}
+
+.legend-purple {
+  background: var(--purple);
 }
 
 .legend-orange {
-    background: var(--orange);
+  background: var(--orange);
+}
+
+.legend-green {
+  background: var(--green);
+}
+
+.legend-red {
+  background: var(--red);
 }
 
 .chart-wrap {
-    height: 165px;
-    width: 100%;
-    position: relative;
+  position: relative;
+  width: 100%;
+  height: 220px;
+  min-width: 0;
 }
 
 .chart-wrap canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
 
-.chart-axis {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 4px 0 42px;
-    font-size: 9px;
-    color: #9aa8ba;
+.chart-note {
+  margin: 8px 0 0;
+  font-size: 10px;
+  color: #9aa8ba;
+  line-height: 1.5;
 }
-
 
 /* =========================================
-   8. SIDE PANEL & PREDICTION
+   8. SIDE PANEL
 ========================================= */
 
 .side-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
 }
 
 .side-stack .panel {
-    padding: 11px;
+  padding: 11px;
 }
 
 .prediction-pill,
 .status-pill {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid #ffbd83;
-    background: #fff9f3;
-    color: #b84b13;
-    border-radius: 7px;
-    padding: 5px 9px;
-    font-size: 11px;
-    font-weight: 700;
-    margin: 0 0 7px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ffbd83;
+  background: #fff9f3;
+  color: #b84b13;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  margin: 0 0 7px;
 }
 
 .status-pill.on {
-    border-color: #9de5b7;
-    background: #f2fff6;
-    color: #21834b;
+  border-color: #9de5b7;
+  background: #f2fff6;
+  color: var(--green);
 }
 
 .status-pill.off {
-    border-color: #dce5f0;
-    background: #f5f8fc;
-    color: #687990;
+  border-color: var(--line);
+  background: #f5f8fc;
+  color: #687990;
 }
 
 .detail-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 10px;
-    color: #71819a;
-    margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
 }
 
 .detail-row b {
-    font-size: 10px;
-    color: #26364e;
-    text-align: right;
+  font-size: 10px;
+  color: #26364e;
+  text-align: right;
 }
-
 
 /* =========================================
    9. PUMP CONTROL
 ========================================= */
 
 .pump-status-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .mode-label {
-    font-size: 10px;
-    color: #7b8aa0;
+  font-size: 10px;
+  color: #7b8aa0;
 }
 
 .pump-controls {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-    margin: 5px 0 4px;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 5px 0 4px;
 }
 
 .pump-button,
 .mode-button {
-    border-radius: 7px;
-    padding: 7px 13px;
-    font-size: 11px;
-    font-weight: 750;
-    cursor: pointer;
-    transition: .15s;
-    border: 1px solid;
+  border-radius: 7px;
+  padding: 7px 13px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.15s;
+  border: 1px solid;
 }
 
 .pump-button:disabled,
 .mode-button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .pump-button.on {
-    background: #eaf9ef;
-    border-color: #9bdab0;
-    color: #21834b;
+  background: #eaf9ef;
+  border-color: #9bdab0;
+  color: var(--green);
 }
 
 .pump-button.on.active {
-    background: #23864c;
-    color: white;
+  background: #23864c;
+  color: white;
 }
 
 .pump-button.off {
-    background: #fff1f0;
-    border-color: #f0b2ae;
-    color: #b33b34;
+  background: #fff1f0;
+  border-color: #f0b2ae;
+  color: #b33b34;
 }
 
 .pump-button.off.active {
-    background: #b9433c;
-    color: white;
+  background: #b9433c;
+  color: white;
 }
 
 .mode-button {
-    background: #f5f8fc;
-    border-color: #dce5f0;
-    color: #52647e;
+  background: #f5f8fc;
+  border-color: var(--line);
+  color: #52647e;
 }
 
 .control-note {
-    font-size: 9px;
-    line-height: 1.4;
-    color: #9a7a4c;
-    margin: 3px 0 5px;
+  font-size: 9px;
+  line-height: 1.4;
+  color: #9a7a4c;
+  margin: 3px 0 5px;
 }
 
-
 /* =========================================
-   10. IRRIGATION HISTORY TABLE
+   10. HISTORY TABLE
 ========================================= */
 
 .history-panel {
-    padding: 11px 12px;
+  padding: 11px 12px;
 }
 
 .history-panel h2 {
-    margin-bottom: 7px;
+  margin-bottom: 7px;
 }
 
 .table-scroll {
-    overflow-x: auto;
+  overflow-x: auto;
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10px;
-    text-align: left;
-    white-space: nowrap;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  text-align: left;
+  white-space: nowrap;
 }
 
 th {
-    color: #53647d;
-    font-weight: 750;
-    border-top: 1px solid #aebbd0;
-    border-bottom: 1px solid #dce5f0;
-    padding: 5px 7px;
+  color: #53647d;
+  font-weight: 750;
+  border-top: 1px solid #aebbd0;
+  border-bottom: 1px solid var(--line);
+  padding: 7px;
 }
 
 td {
-    padding: 5px 7px;
-    border-bottom: 1px solid #e5ebf3;
-    color: #52627a;
+  padding: 7px;
+  border-bottom: 1px solid #e5ebf3;
+  color: #52627a;
 }
 
 tbody tr:last-child td {
-    border-bottom: 0;
+  border-bottom: 0;
 }
 
 .footnote {
-    text-align: center;
-    color: #9aa8ba;
-    font-size: 10px;
-    font-style: italic;
-    margin: 9px 0 0;
+  text-align: center;
+  color: #9aa8ba;
+  font-size: 10px;
+  font-style: italic;
+  margin: 9px 0 0;
 }
-
 
 /* =========================================
    11. TOAST NOTIFICATION
 ========================================= */
 
 .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translate(-50%, 20px);
-    opacity: 0;
-    pointer-events: none;
-    background: #26364e;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 8px;
-    font-size: 12px;
-    box-shadow: 0 5px 20px #15243c30;
-    transition: .2s;
-    z-index: 5;
-    max-width: 90vw;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  background: #26364e;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 5px 20px #15243c30;
+  transition: 0.2s;
+  z-index: 5;
+  max-width: 90vw;
 }
 
 .toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
-
 
 /* =========================================
    12. RESPONSIVE DESIGN
 ========================================= */
 
-/* Mobile */
-@media (max-width: 760px) {
-    body {
-        padding: 10px;
-    }
-
-    .dashboard {
-        padding: 14px 12px;
-    }
-
-    .topline {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .connection {
-        white-space: normal;
-    }
-
-    .metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .metric:last-child {
-        grid-column: span 2;
-    }
-
-    .main-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .chart-panel {
-        min-height: 245px;
-    }
-
-    .side-stack {
-        display: grid;
-        grid-template-columns: 1fr;
-    }
-
-    .pump-controls {
-        gap: 6px;
-    }
-}
-
 /* Tablet */
 @media (min-width: 761px) and (max-width: 980px) {
-    .metrics {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .metric:last-child {
-        grid-column: auto;
-    }
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
+/* Mobile */
+@media (max-width: 760px) {
+  body {
+    padding: 10px;
+  }
 
-/* =========================================
-   GRAFIK LIMA VARIABEL SENSOR
-========================================= */
+  .dashboard {
+    padding: 14px 12px;
+  }
 
-.chart-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px 14px;
-    font-size: 10px;
-    color: #73839b;
-    margin: 8px 0 12px;
-}
+  .topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 
-.chart-legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
+  .connection {
+    white-space: normal;
+  }
 
-.chart-legend i {
-    display: inline-block;
-    width: 14px;
-    height: 3px;
-    border-radius: 3px;
-    flex-shrink: 0;
-}
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-.chart-wrap {
+  .metric:last-child {
+    grid-column: span 2;
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-stack {
+    width: 100%;
+  }
+
+  .chart-wrap {
     height: 200px;
-    width: 100%;
-    position: relative;
-}
+  }
 
-.chart-wrap canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.chart-note {
-    font-size: 10px;
-    line-height: 1.5;
-    color: #9aa8ba;
-    margin: 8px 0 0;
-}
-
-/* ======================================
-   GRAFIK SENSOR TERPISAH
-====================================== */
-
-.charts-stack {
+  .side-stack {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-}
+  }
 
-.chart-panel {
-    min-height: 230px;
-}
-
-.chart-panel h2 {
-    margin-bottom: 12px;
-    font-size: 14px;
-    color: #34455f;
-}
-
-.chart-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-    margin-bottom: 10px;
-    font-size: 11px;
-    color: #73839b;
-}
-
-.chart-legend span {
-    display: flex;
-    align-items: center;
+  .pump-controls {
     gap: 6px;
+  }
 }
 
-.chart-legend i {
-    display: inline-block;
-    width: 16px;
-    height: 3px;
-    border-radius: 3px;
-}
+/* Layar sangat kecil */
+@media (max-width: 380px) {
+  body {
+    padding: 6px;
+  }
 
-.chart-wrap {
-    position: relative;
-    width: 100%;
-    height: 190px;
-}
+  .dashboard {
+    padding: 10px;
+  }
 
-.chart-wrap canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
+  h1 {
+    font-size: 17px;
+  }
 
-.chart-note {
-    margin-top: 8px;
-    font-size: 10px;
-    color: #9aa8ba;
-    line-height: 1.5;
-}
+  .chart-wrap {
+    height: 180px;
+  }
 
-/* Tampilan layar kecil */
-@media (max-width: 768px) {
-    .main-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .charts-stack {
-        width: 100%;
-    }
-
-    .chart-wrap {
-        height: 180px;
-    }
+  .chart-legend {
+    gap: 8px;
+    font-size: 9px;
+  }
 }
