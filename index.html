@@ -29,12 +29,51 @@
       </section>
 
       <section class="main-grid">
-        <article class="panel chart-panel">
-          <h2>Grafik tren 24 jam terakhir</h2>
-          <div class="chart-legend"><span><i class="legend-blue"></i>Kelembapan tanah (%)</span><span><i class="legend-orange"></i>Suhu (°C)</span></div>
-          <div class="chart-wrap"><canvas id="trendChart" aria-label="Grafik tren sensor"></canvas></div>
-          <div class="chart-axis"><span>00.00</span><span>12.00</span><span>24.00</span></div>
-        </article>
+        
+<article class="panel chart-panel">
+    <h2>Grafik tren kondisi lingkungan tanaman</h2>
+
+    <div class="chart-legend" aria-label="Legenda variabel grafik">
+        <span>
+            <i style="background:#4d70ff"></i>
+            Kelembapan tanah (%)
+        </span>
+
+        <span>
+            <i style="background:#d99a4b"></i>
+            Suhu tanah (°C)
+        </span>
+
+        <span>
+            <i style="background:#21834b"></i>
+            Suhu udara (°C)
+        </span>
+
+        <span>
+            <i style="background:#a855f7"></i>
+            Kelembapan udara (%)
+        </span>
+
+        <span>
+            <i style="background:#e05252"></i>
+            Intensitas cahaya (lux)
+        </span>
+    </div>
+
+    <div class="chart-wrap">
+        <canvas
+            id="trendChart"
+            aria-label="Grafik tren lima variabel sensor">
+        </canvas>
+    </div>
+
+    <p class="chart-note">
+        Skala relatif 0–100 untuk membandingkan pola
+        kelima variabel. Nilai aktual ditampilkan pada
+        kartu monitoring sensor.
+    </p>
+</article>
+
 
         <aside class="side-stack">
           <article class="panel">
