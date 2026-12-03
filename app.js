@@ -603,7 +603,7 @@ async function fetchSensorHistory() {
 
         chartData = [];
 
-        drawAllChart();
+        drawAllCharts();
 
         $("controlNote").textContent =
             "Mode demo: isi API_BASE_URL dan aktifkan backend untuk mengendalikan pompa fisik.";
@@ -630,7 +630,7 @@ async function fetchSensorHistory() {
         )
     );
 
-    window.addEventListener("resize", drawAllChart);
+    window.addEventListener("resize", drawAllCharts);
 
     // =========================================
     // INISIALISASI SUPABASE
@@ -702,6 +702,6 @@ async function fetchSensorHistory() {
         $("deviceStatus").textContent = "Demo";
     }
 
-    setTimeout(drawAllChart, 100);
+    setTimeout(drawAllCharts, 100);
 
 })();
